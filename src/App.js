@@ -1,24 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import SchedulePage from "./pages/SchedulePage";
+import ShowDetailsPage from "./pages/ShowDetailsPage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <div className="appShell">
+        <header className="topNav">
+          <div className="topNav__inner">
+            <div className="topNav__title" aria-hidden="true" />
+          </div>
+        </header>
+
+        <main className="appMain">
+          <Routes>
+            <Route path="/" element={<SchedulePage />} />
+            <Route path="/show/:id" element={<ShowDetailsPage />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
   );
 }
 

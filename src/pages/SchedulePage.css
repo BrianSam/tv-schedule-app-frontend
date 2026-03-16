@@ -1,0 +1,93 @@
+.schedulePage__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.schedulePage__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+}
+
+.schedulePage__pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.schedulePage__pagerBtn {
+  background: rgba(56, 189, 248, 0.12);
+  color: rgba(226, 232, 240, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.25);
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.schedulePage__pagerBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 14px 34px rgba(2, 6, 23, 0.35), 0 0 22px rgba(56, 189, 248, 0.08);
+}
+
+.schedulePage__pagerBtn:active:not(:disabled) {
+  transform: translateY(0);
+  background: rgba(56, 189, 248, 0.13);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.25);
+}
+
+.schedulePage__pagerBtn:focus-visible {
+  outline: 3px solid rgba(56, 189, 248, 0.38);
+  outline-offset: 2px;
+}
+
+.schedulePage__pagerBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.schedulePage__pagerInfo {
+  font-size: 13px;
+  color: rgba(226, 232, 240, 0.76);
+}
+
+.schedulePage__grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .schedulePage__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 920px) {
+  .schedulePage__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .schedulePage__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1400px) {
+  .schedulePage__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
